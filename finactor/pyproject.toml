@@ -1,0 +1,16 @@
+[project]
+name = "finactor"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "apscheduler>=3.11.0",
+    "cryptography>=45.0.7",
+    "dotenv>=0.9.9",
+    "flask>=3.1.2",
+    "openbb>=4.1.3",
+    "pandas>=2.3.2",
+    "pymysql>=1.1.2",
+    "sqlalchemy>=2.0.43",
+]

@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "5000:5000" 
+    env_file:
+      - ./backend/.env
+    networks:
+      - finvice-net
+
+  fin:
+    build: ./fin
+    container_name: fin
+    ports:
+      - "3000:80" 
+    depends_on:
+      - backend
+    env_file:
+      - ./fin/.env
+    networks:
+      - finvice-net
+
+  finactor:
+    build: ./finactor
+    container_name: finactor
+    env_file:
+      - ./finactor/.env
+    networks:
+      - finvice-net
+
+networks:
+  finvice-net:
+    driver: bridge
